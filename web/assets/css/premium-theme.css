@@ -1,0 +1,125 @@
+/* UBMA Smart Rooms — Premium visual system (presentation layer only) */
+:root{
+ --ux-ink:#102033;--ux-muted:#64748b;--ux-line:rgba(148,163,184,.22);
+ --ux-primary:#2563eb;--ux-cyan:#06b6d4;--ux-violet:#7c3aed;--ux-mint:#10b981;
+ --ux-surface:rgba(255,255,255,.88);--ux-shadow:0 18px 55px rgba(15,35,65,.10);
+ --ux-radius:20px;--ux-ease:cubic-bezier(.2,.75,.25,1);
+}
+html{scroll-behavior:smooth}
+body{color:var(--ux-ink);-webkit-font-smoothing:antialiased}
+/* soft ambient light, kept behind all existing content */
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 8% 5%,rgba(6,182,212,.075),transparent 32%),radial-gradient(ellipse at 92% 12%,rgba(124,58,237,.065),transparent 30%),radial-gradient(ellipse at 50% 100%,rgba(37,99,235,.045),transparent 38%)}
+::selection{background:rgba(6,182,212,.22);color:#0b2340}
+:focus-visible{outline:3px solid rgba(6,182,212,.55)!important;outline-offset:3px}
+/* typography */
+h1,h2,h3,h4,h5,.fw-bold{letter-spacing:-.035em}
+.eyebrow{letter-spacing:.16em}
+/* navigation bars */
+.navbar{background:linear-gradient(110deg,#091a31 0%,#12365c 58%,#07566a 100%)!important;box-shadow:0 8px 28px rgba(8,28,52,.16);position:relative}
+.navbar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(103,232,249,.65),rgba(167,139,250,.5),transparent)}
+.navbar-brand{letter-spacing:-.025em}
+/* buttons: preserve dimensions and all original click behavior */
+.btn,.room-icon-btn,.icon-action,.menu-btn,.close-btn,.map-add-room{transition:transform .22s var(--ux-ease),box-shadow .22s var(--ux-ease),background-color .22s,border-color .22s,filter .22s}
+.btn{font-weight:700;letter-spacing:-.01em}
+.btn:not(:disabled):hover,.room-icon-btn:hover,.icon-action:hover{transform:translateY(-2px);filter:saturate(1.08)}
+.btn-primary{background:linear-gradient(120deg,#2563eb,#0e9fbd)!important;border-color:transparent!important;box-shadow:0 8px 18px rgba(37,99,235,.2)}
+.btn-primary:hover{box-shadow:0 12px 25px rgba(37,99,235,.28)}
+.btn-success{background:linear-gradient(120deg,#059669,#10b981);border-color:transparent}
+.btn-danger{background:linear-gradient(120deg,#e11d48,#f43f5e);border-color:transparent}
+/* surfaces */
+.panel,.feature,.stat-card,.room-sheet,.item,.data-tile,.login-box,.panel-card,.card,.modal-content,.building-panel,.map-info{
+ border:1px solid var(--ux-line)!important;border-radius:var(--ux-radius)!important;box-shadow:var(--ux-shadow);backdrop-filter:blur(12px)
+}
+.panel,.feature,.stat-card,.room-sheet,.item,.data-tile,.login-box,.panel-card,.card{transition:transform .28s var(--ux-ease),box-shadow .28s var(--ux-ease),border-color .28s}
+.feature:hover,.stat-card:hover,.data-tile:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(15,35,65,.13);border-color:rgba(6,182,212,.35)!important}
+.stat-value,.data-tile strong{background:linear-gradient(100deg,#123c72,#087e9b);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* forms */
+.form-control,.form-select,textarea{border:1px solid #dce5f0!important;border-radius:13px!important;background-color:rgba(255,255,255,.94);transition:border-color .2s,box-shadow .2s,transform .2s}
+.form-control:focus,.form-select:focus,textarea:focus{border-color:#38bdf8!important;box-shadow:0 0 0 4px rgba(6,182,212,.12)!important}
+.form-label{color:#334a63;font-weight:700}
+/* tables */
+.table{--bs-table-bg:transparent;vertical-align:middle}
+.table thead th{background:linear-gradient(100deg,#f0f6fc,#f6f8ff);color:#53677f;border-bottom:1px solid #e1e9f2;padding:14px 13px;letter-spacing:.045em}
+.table tbody td{padding:13px;border-color:#edf1f6}
+.table tbody tr{transition:background .18s,transform .18s}
+.table tbody tr:hover{background:rgba(224,242,254,.42)}
+/* public landing hero */
+.hero,.room-hero{background:radial-gradient(circle at 82% 18%,rgba(34,211,238,.32),transparent 27%),radial-gradient(circle at 12% 90%,rgba(139,92,246,.25),transparent 32%),linear-gradient(125deg,#07182e 0%,#123c68 55%,#07576a 100%);position:relative;isolation:isolate;overflow:hidden}
+.hero:after,.room-hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(255,255,255,.10);border-radius:50%;right:-130px;top:-230px;box-shadow:0 0 0 45px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.018);z-index:-1;animation:ux-orbit 18s linear infinite}
+/* login */
+.login-side{background:radial-gradient(circle at 75% 25%,rgba(6,182,212,.32),transparent 28%),linear-gradient(145deg,#07182e,#123c68 65%,#07576a)!important;position:relative;overflow:hidden}
+.login-side:after{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.18);border-radius:50%;right:-130px;bottom:-160px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025);animation:ux-orbit 22s linear infinite}
+.login-box{padding:clamp(24px,4vw,42px);background:rgba(255,255,255,.9)}
+/* side navigation variants */
+.sidebar,.side{background:radial-gradient(circle at 10% 0%,rgba(6,182,212,.22),transparent 30%),linear-gradient(165deg,#07182e 0%,#102f52 62%,#07576a 100%)!important;box-shadow:16px 0 45px rgba(5,20,40,.16)}
+.sidebar .nav-link,.side a{border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s,color .2s}
+.sidebar .nav-link:hover,.side a:hover{background:rgba(255,255,255,.09)!important;border-color:rgba(103,232,249,.18);transform:translateX(4px)}
+.sidebar .nav-link.active,.side a.active{background:linear-gradient(100deg,rgba(37,99,235,.95),rgba(8,145,178,.92))!important;box-shadow:0 9px 22px rgba(0,0,0,.2)}
+.admin-card{background:linear-gradient(125deg,#2563eb,#0891b2 58%,#0d9488)!important;border:1px solid rgba(255,255,255,.2)!important}
+/* map floating controls */
+.topbar,.map-info,.map-add-menu{border:1px solid rgba(255,255,255,.68)!important;box-shadow:0 16px 45px rgba(7,24,46,.17)!important;backdrop-filter:blur(18px)}
+.map-add-room{background:linear-gradient(145deg,#2563eb,#0891b2 65%,#0d9488)!important;animation:ux-float 4s ease-in-out infinite}
+.map-add-room:hover{animation:none}
+/* badges and status */
+.badge,.pill,.equip,.badge-state{letter-spacing:.01em}
+/* modal polish */
+.modal-content{overflow:hidden}
+.modal-header{background:linear-gradient(110deg,rgba(239,246,255,.9),rgba(236,254,255,.7))}
+/* page entrance — visual only; never hides content if JS is unavailable */
+@keyframes ux-rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ux-orbit{to{transform:rotate(360deg)}}
+@keyframes ux-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes ux-shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+body:not(.ux-motion-off) .hero h1,body:not(.ux-motion-off) .room-hero h1{animation:ux-rise .75s var(--ux-ease) both}
+body:not(.ux-motion-off) .hero p,body:not(.ux-motion-off) .room-hero p{animation:ux-rise .85s .08s var(--ux-ease) both}
+body:not(.ux-motion-off) .panel,body:not(.ux-motion-off) .feature,body:not(.ux-motion-off) .stat-card,body:not(.ux-motion-off) .room-sheet,body:not(.ux-motion-off) .login-box{animation:ux-rise .55s var(--ux-ease) both}
+.ux-visible{animation:ux-rise .55s var(--ux-ease) both}
+body:not(.ux-motion-off) .feature:nth-child(2),body:not(.ux-motion-off) .stat-card:nth-child(2){animation-delay:.06s}
+body:not(.ux-motion-off) .feature:nth-child(3),body:not(.ux-motion-off) .stat-card:nth-child(3){animation-delay:.12s}
+body:not(.ux-motion-off) .feature:nth-child(4),body:not(.ux-motion-off) .stat-card:nth-child(4){animation-delay:.18s}
+/* responsive details */
+@media(max-width:767px){.panel,.room-sheet{padding:18px!important}.hero{padding-top:60px;padding-bottom:58px}.table-responsive{border-radius:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Premium interaction layer v2 — consistent feedback across every existing page */
+:root{--ux-ease:cubic-bezier(.2,.8,.2,1);--ux-focus:0 0 0 4px rgba(61,132,255,.16)}
+button,a,.btn,.side-link,.nav-link,.room-open,.room-icon-btn,.icon-action{ -webkit-tap-highlight-color:transparent }
+.btn,.btn-primary,.btn-secondary,.btn-success,.btn-danger,.btn-outline-primary,.btn-outline-secondary,.btn-light,
+button:not(.close-btn):not(.menu-btn):not(.leaflet-control-zoom-in):not(.leaflet-control-zoom-out),
+.back,.backbar .back,.side-link,.nav-link,.room-icon-btn,.icon-action{
+ transition:transform .24s var(--ux-ease),box-shadow .24s var(--ux-ease),background .24s,border-color .24s,color .24s,filter .24s;
+}
+.btn,.back,.side-link,.nav-link,.room-icon-btn,.icon-action{position:relative;overflow:hidden}
+.btn:after,.back:after,.room-icon-btn:after,.icon-action:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.28) 48%,transparent 76%);transform:translateX(-130%);transition:transform .65s var(--ux-ease)}
+.btn:hover:after,.back:hover:after,.room-icon-btn:hover:after,.icon-action:hover:after{transform:translateX(130%)}
+.btn:active,button:active:not(:disabled),.room-icon-btn:active,.icon-action:active{transform:translateY(1px) scale(.975)!important}
+.btn-primary,.primary{background:linear-gradient(115deg,#345cff 0%,#167ed6 55%,#13a8bd 100%)!important;border:1px solid transparent!important;color:#fff!important;box-shadow:0 9px 22px rgba(53,98,238,.22)}
+.btn-primary:hover,.primary:hover{box-shadow:0 14px 30px rgba(53,98,238,.34)!important;filter:saturate(1.12);transform:translateY(-3px)}
+.btn-outline-primary:hover{background:linear-gradient(110deg,#eef2ff,#e9fbff)!important;color:#3158d9!important;border-color:#bdccff!important;box-shadow:0 8px 20px rgba(63,91,200,.12)}
+.btn-success{box-shadow:0 8px 18px rgba(16,185,129,.15)}.btn-danger,.danger{box-shadow:0 8px 18px rgba(225,29,72,.10)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,.form-control:focus-visible,.form-select:focus-visible{outline:0!important;box-shadow:var(--ux-focus)!important}
+.btn:disabled,button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
+/* More visible entrance motion, without hiding content before JS runs */
+@keyframes ux-enter-v2{0%{opacity:0;transform:translate3d(0,22px,0) scale(.985);filter:blur(4px)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@keyframes ux-soft-glow{0%,100%{box-shadow:0 0 0 rgba(56,189,248,0)}50%{box-shadow:0 0 28px rgba(56,189,248,.12)}}
+@keyframes ux-gradient-flow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+body.ux-ready .feature,body.ux-ready .stat-card,body.ux-ready .panel,body.ux-ready .card,body.ux-ready .room-sheet,body.ux-ready .data-tile,body.ux-ready .item,body.ux-ready .metric,body.ux-ready .detail-card,body.ux-ready .profile-grid>*,body.ux-ready .charts>*{animation:ux-enter-v2 .68s var(--ux-ease) both}
+body.ux-ready .feature:nth-child(2),body.ux-ready .stat-card:nth-child(2),body.ux-ready .metric:nth-child(2){animation-delay:.07s}
+body.ux-ready .feature:nth-child(3),body.ux-ready .stat-card:nth-child(3),body.ux-ready .metric:nth-child(3){animation-delay:.14s}
+body.ux-ready .feature:nth-child(4),body.ux-ready .stat-card:nth-child(4),body.ux-ready .metric:nth-child(4){animation-delay:.21s}
+.feature:hover,.stat-card:hover,.data-tile:hover,.detail-card:hover{transform:translateY(-6px)!important;box-shadow:0 22px 48px rgba(15,35,65,.15)!important;border-color:rgba(6,182,212,.4)!important}
+.form-control:hover,.form-select:hover,textarea:hover{border-color:#b9c9e4!important}
+.form-control:focus,.form-select:focus,textarea:focus{transform:translateY(-1px)}
+.table tbody tr{transition:background .2s,box-shadow .2s,transform .2s}.table tbody tr:hover{box-shadow:inset 3px 0 #4f7cff;background:rgba(224,242,254,.55)!important}
+.badge,.badge-state,.pill{transition:transform .2s,filter .2s}.badge:hover,.badge-state:hover,.pill:hover{transform:translateY(-1px);filter:saturate(1.15)}
+.modal.fade .modal-dialog{transform:translateY(22px) scale(.985);transition:transform .3s var(--ux-ease)}.modal.show .modal-dialog{transform:translateY(0) scale(1)}
+@media(prefers-reduced-motion:reduce){body.ux-ready .feature,body.ux-ready .stat-card,body.ux-ready .panel,body.ux-ready .card,body.ux-ready .room-sheet,body.ux-ready .data-tile,body.ux-ready .item,body.ux-ready .metric,body.ux-ready .detail-card,body.ux-ready .profile-grid>*,body.ux-ready .charts>*{animation:none!important}}
+
+
+/* Unified circular back navigation button */
+.ubma-back-button{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 44px!important;padding:0!important;margin:22px 22px 14px!important;border:1px solid #dce6f2!important;border-radius:50%!important;background:#fff!important;color:#173b63!important;box-shadow:0 6px 18px rgba(16,42,67,.10)!important;text-decoration:none!important;font-size:0!important;line-height:1!important;direction:ltr!important;vertical-align:middle!important;transition:transform .2s ease,box-shadow .2s ease,background .2s ease!important}
+.ubma-back-button span{font-size:22px!important;font-weight:700!important;line-height:1!important;color:inherit!important}
+.ubma-back-button:hover{transform:translateX(-2px)!important;background:#eff6ff!important;color:#2563eb!important;box-shadow:0 9px 22px rgba(37,99,235,.16)!important}
+.ubma-back-button:focus-visible{outline:3px solid rgba(37,99,235,.28)!important;outline-offset:3px!important}
+.page-back-row{display:flex;align-items:center;min-height:44px}
+@media(max-width:650px){.ubma-back-button{margin:16px 14px 12px!important}}

@@ -1,0 +1,29 @@
+# Démarrage en une commande :  docker compose up --build   →  http://localhost:8080
+services:
+  db:
+    image: mysql:8.0
+    environment: { MYSQL_ROOT_PASSWORD: r13root }
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/users.sql:/docker-entrypoint-initdb.d/02-users.sql:ro
+      - ./database/upgrade_blocks_planning.sql:/docker-entrypoint-initdb.d/03-blocks.sql:ro
+      - ./database/upgrade_planning_display.sql:/docker-entrypoint-initdb.d/04-planning.sql:ro
+      - ./database/upgrade_mvp_m2_m4_m5.sql:/docker-entrypoint-initdb.d/05-mvp.sql:ro
+      - ./database/upgrade_r13_complete.sql:/docker-entrypoint-initdb.d/06-complete.sql:ro
+      - ./database/upgrade_r13_m8_ma06.sql:/docker-entrypoint-initdb.d/065-m8.sql:ro
+      - ./database/upgrade_r13_m9.sql:/docker-entrypoint-initdb.d/066-m9.sql:ro
+      - ./database/upgrade_r13_outbox_photos.sql:/docker-entrypoint-initdb.d/067-outbox.sql:ro
+      - ./database/demo_data.sql:/docker-entrypoint-initdb.d/07-demo-data.sql:ro
+      - ./database/demo_accounts.sql:/docker-entrypoint-initdb.d/08-accounts.sql:ro
+      - ./database/demo_mvp_data.sql:/docker-entrypoint-initdb.d/09-mvp-data.sql:ro
+      - ./database/demo_r13_finish.sql:/docker-entrypoint-initdb.d/10-finish.sql:ro
+    healthcheck: { test: ["CMD","mysqladmin","ping","-h","localhost","-proot13root"], interval: 5s, retries: 30 }
+  web:
+    build: .
+    ports: ["8080:80"]
+    environment: { DB_HOST: db, DB_USER: root, DB_PASS: r13root, DB_NAME: ubma_smart_rooms }
+    volumes: [".:/var/www/app"]
+    depends_on: { db: { condition: service_healthy } }
+volumes: { dbdata: {} }

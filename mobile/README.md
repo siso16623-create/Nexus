@@ -1,0 +1,1 @@
+Android Java starter: configure an Android Studio project to call `http://10.0.2.2/UBMA-Smart-Rooms-M1/api/rooms.php` (emulator) and `.../api/buildings.php`. Add INTERNET permission. Mobile UI is not complete in this M1 web deliverable.

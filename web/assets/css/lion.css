@@ -1,0 +1,96 @@
+/* UBMA Smart Rooms — LION layer: cinematic motion system (presentation only, additive) */
+@property --lion-ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+:root{--lion-cyan:#22d3ee;--lion-violet:#a78bfa;--lion-blue:#3b82f6;--lion-gold:#fbbf24;--lion-ease:cubic-bezier(.16,1,.3,1)}
+
+/* 1. Cinematic entrance curtain — pure CSS, can never get stuck */
+body.auth-transition:not(.ux-motion-off)::after{content:"";position:fixed;inset:0;z-index:3000;pointer-events:none;
+ background:radial-gradient(circle at 50% 50%,rgba(34,211,238,.35),transparent 26%),linear-gradient(135deg,#050f1f,#0f2d52 60%,#06505f);
+ animation:lion-curtain 1s var(--lion-ease) .1s forwards}
+@keyframes lion-curtain{0%{opacity:1;clip-path:circle(150% at 50% 50%)}60%{opacity:1}100%{opacity:0;clip-path:circle(0% at 50% 50%);visibility:hidden}}
+body.lion-leaving{animation:lion-leave .28s ease-in forwards}
+@keyframes lion-leave{to{opacity:0;transform:scale(.985);filter:blur(5px)}}
+
+/* 2. Scroll progress + back to top */
+.lion-progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:2500;transform-origin:0 50%;transform:scaleX(0);
+ background:linear-gradient(90deg,var(--lion-cyan),var(--lion-blue),var(--lion-violet),var(--lion-gold));background-size:200% 100%;animation:ux-gradient-flow 3s linear infinite;box-shadow:0 0 14px rgba(34,211,238,.7)}
+.lion-top{position:fixed;right:22px;bottom:22px;z-index:1040;width:46px;height:46px;border:0;border-radius:15px;color:#fff;display:grid;place-items:center;cursor:pointer;
+ background:linear-gradient(145deg,#2563eb,#0891b2);box-shadow:0 12px 28px rgba(37,99,235,.35);opacity:0;translate:0 20px;pointer-events:none;transition:opacity .35s,translate .35s var(--lion-ease)}
+.lion-top.show{opacity:1;translate:0 0;pointer-events:auto}
+.lion-top:hover{filter:brightness(1.12);box-shadow:0 16px 34px rgba(8,145,178,.5)}
+.lion-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* 3. Living aurora background + cursor light */
+.lion-aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.lion-aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;will-change:transform}
+.lion-aurora i:nth-child(1){width:46vmax;height:46vmax;left:-14vmax;top:-18vmax;background:radial-gradient(circle,rgba(34,211,238,.3),transparent 65%);animation:lion-drift1 22s ease-in-out infinite alternate}
+.lion-aurora i:nth-child(2){width:40vmax;height:40vmax;right:-14vmax;top:8vh;background:radial-gradient(circle,rgba(167,139,250,.28),transparent 65%);animation:lion-drift2 27s ease-in-out infinite alternate}
+.lion-aurora i:nth-child(3){width:38vmax;height:38vmax;left:30vw;bottom:-22vmax;background:radial-gradient(circle,rgba(59,130,246,.22),transparent 65%);animation:lion-drift3 31s ease-in-out infinite alternate}
+.lion-glow{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.16),rgba(124,58,237,.06) 45%,transparent 70%);opacity:0;transition:opacity .4s;will-change:transform}
+@keyframes lion-drift1{to{transform:translate3d(18vw,14vh,0) scale(1.2)}}
+@keyframes lion-drift2{to{transform:translate3d(-20vw,18vh,0) scale(.9)}}
+@keyframes lion-drift3{to{transform:translate3d(-16vw,-14vh,0) scale(1.15)}}
+
+/* 4. Hero: particle canvas, word-by-word reveal, flowing gradient text */
+.hero,.room-hero,.login-side{isolation:isolate}
+.lion-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.lion-word{display:inline-block;opacity:0;transform:translate3d(0,.55em,0) rotateX(-40deg);filter:blur(8px);transform-origin:50% 100%;
+ animation:lion-word .9s var(--lion-ease) forwards;animation-delay:calc(.55s + var(--w)*70ms)}
+@keyframes lion-word{to{opacity:1;transform:none;filter:blur(0)}}
+body:not(.ux-motion-off) .lion-split{animation:none!important;perspective:700px}
+.lion-grad{background:linear-gradient(100deg,#67e8f9,#a78bfa,#fbbf24,#67e8f9);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lion-word .9s var(--lion-ease) forwards,ux-gradient-flow 5s linear infinite;animation-delay:calc(.55s + var(--w)*70ms),0s}
+.eyebrow{position:relative;display:inline-block;padding-left:44px}
+.eyebrow:before{content:"";position:absolute;left:0;top:50%;height:2px;width:0;background:linear-gradient(90deg,var(--lion-cyan),transparent);animation:lion-line 1s .3s var(--lion-ease) forwards}
+@keyframes lion-line{to{width:32px}}
+.hero .btn-lg,.hero .btn-light{animation:ux-rise .8s .9s var(--lion-ease) both}
+.hero .btn-light{box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:ux-rise .8s .9s var(--lion-ease) both,lion-ping 2.8s 2s infinite}
+@keyframes lion-ping{70%{box-shadow:0 0 0 18px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.navbar-brand{position:relative}
+.navbar-brand:hover{text-shadow:0 0 22px rgba(103,232,249,.9)}
+.navbar:after{background-size:200% 100%;animation:ux-gradient-flow 6s linear infinite}
+
+/* 5. Cards: spotlight, 3D tilt, living border */
+.feature,.stat-card,.data-tile,.detail-card,.login-box{position:relative}
+.feature:before,.stat-card:before,.data-tile:before,.detail-card:before,.panel-card:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+ background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(34,211,238,.17),rgba(124,58,237,.07) 45%,transparent 70%)}
+.feature:hover:before,.stat-card:hover:before,.data-tile:hover:before,.detail-card:hover:before,.panel-card:hover:before{opacity:1}
+.feature:after,.stat-card:after,.data-tile:after,.detail-card:after,.login-box:after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .4s;
+ background:conic-gradient(from var(--lion-ang),transparent 0 62%,var(--lion-cyan),var(--lion-violet),var(--lion-gold),transparent);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:lion-spin 3.2s linear infinite}
+.feature:hover:after,.stat-card:hover:after,.data-tile:hover:after,.detail-card:hover:after{opacity:1}
+.login-box:after{opacity:.85;animation-duration:6s}
+@keyframes lion-spin{to{--lion-ang:360deg}}
+.lion-tilt{transition:translate .3s var(--lion-ease),rotate .3s var(--lion-ease),transform .24s var(--lion-ease),box-shadow .28s,border-color .28s!important;will-change:rotate}
+.feature .symbol{transition:transform .5s var(--lion-ease),background .3s,color .3s,box-shadow .3s}
+.feature:hover .symbol{transform:translateY(-4px) rotate(-10deg) scale(1.12);background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;box-shadow:0 12px 24px rgba(37,99,235,.35)}
+.stat-value{display:inline-block;font-variant-numeric:tabular-nums}
+
+/* 6. Controls: ripple, magnetic, animated primary gradient */
+.lion-ripple{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.55);transform:scale(0);animation:lion-ripple .7s ease-out forwards}
+@keyframes lion-ripple{to{transform:scale(1);opacity:0}}
+.btn-primary,.primary{background-size:220% 100%!important;animation:ux-gradient-flow 6s linear infinite}
+.btn-primary:hover,.primary:hover{animation-duration:2s}
+.form-control:focus,.form-select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(6,182,212,.14),0 10px 30px rgba(6,182,212,.18)!important}
+.form-label{transition:color .2s,translate .2s}
+.form-control:focus-within{border-color:#22d3ee!important}
+
+/* 7. Tables, badges, sidebar */
+body.ux-ready .table tbody tr{animation:lion-row .55s var(--lion-ease) both;animation-delay:calc(var(--i,0)*38ms)}
+@keyframes lion-row{from{opacity:0;translate:-14px 0}to{opacity:1;translate:0 0}}
+.badge.bg-danger,.badge.text-bg-danger,.state-maint,.badge-state.maint,.badge-state.danger{animation:lion-pulse 2s infinite}
+@keyframes lion-pulse{0%{box-shadow:0 0 0 0 rgba(244,63,94,.55)}70%{box-shadow:0 0 0 10px rgba(244,63,94,0)}100%{box-shadow:0 0 0 0 rgba(244,63,94,0)}}
+.badge.bg-success,.badge.text-bg-success,.state-ok{position:relative}
+.sidebar .nav-link.active,.side a.active{position:relative;overflow:hidden}
+.sidebar .nav-link.active:before,.side a.active:before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:4px;border-radius:4px;background:#fff;box-shadow:0 0 12px #fff;animation:lion-pulse-w 2s ease-in-out infinite}
+@keyframes lion-pulse-w{50%{opacity:.4}}
+.map-add-room:before{content:"";position:absolute;inset:-6px;border-radius:24px;border:2px solid rgba(34,211,238,.6);animation:lion-ping2 2.4s ease-out infinite;pointer-events:none}
+@keyframes lion-ping2{to{transform:scale(1.35);opacity:0}}
+.modal.fade .modal-dialog{transition:transform .45s var(--lion-ease),opacity .3s}
+.modal.show .modal-dialog{animation:lion-modal .5s var(--lion-ease)}
+@keyframes lion-modal{from{opacity:0;transform:translateY(30px) scale(.94) rotateX(8deg)}}
+.alert{animation:lion-alert .6s var(--lion-ease) both}
+@keyframes lion-alert{from{opacity:0;transform:translateY(-12px) scale(.97)}}
+::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#38bdf8,#818cf8);border-radius:20px;border:3px solid transparent;background-clip:padding-box}
+
+@media(hover:none){.lion-glow{display:none}}
+@media(prefers-reduced-motion:reduce){body::after,.lion-aurora i,.lion-progress,.btn-primary,.primary,.lion-word,.lion-grad{animation:none!important}.lion-word,.lion-grad{opacity:1;transform:none;filter:none}body::after{display:none}.lion-canvas{display:none}}

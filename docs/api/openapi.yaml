@@ -1,0 +1,80 @@
+openapi: 3.0.3
+info:
+  title: R13 — Patrimoine et occupation des salles
+  version: "1.0.0"
+  description: |
+    API de disponibilité et de réservation pour R2 (EDT) et R6 (Manifestations).
+    Authentification : `Authorization: Bearer <jeton>` (profils ATS, N1, N2, N3).
+    Les réservations API obéissent aux mêmes règles de conflit, de capacité, d'équipement et de priorité que l'interface.
+    Un client de test interactif est fourni : `/api/client-test.html`.
+servers: [{ url: /api/v1 }]
+security: [{ bearer: [] }]
+paths:
+  /assigned-rooms.php:
+    get:
+      summary: Salles attribuées et publiées pour un semestre
+      description: >
+        Retourne les salles attribuées à un département ou conservées par la faculté,
+        avec type, capacités nominale/maximale/examen et équipements. Le périmètre
+        est limité au département ou à la faculté du jeton ; le rectorat peut lire
+        les attributions globales.
+      parameters:
+        - { name: semester, in: query, required: true, schema: { type: string }, description: "Code du semestre, ex. 2026-S1" }
+        - { name: department_id, in: query, schema: { type: integer }, description: "Filtre facultatif ; soumis au périmètre du jeton" }
+      responses:
+        "200": { description: Liste des salles publiées avec équipements et capacités }
+        "401": { description: Jeton absent ou invalide }
+        "403": { description: Périmètre département/faculté non autorisé ou non configuré }
+        "422": { description: Code semestre manquant }
+  /availability.php:
+    get:
+      summary: Disponibilité d'une ou plusieurs salles sur un créneau
+      parameters:
+        - { name: room_ids, in: query, schema: { type: string, example: "1,2,3" }, description: "Liste d'identifiants (ou room_id). Absent = toutes les salles." }
+        - { name: start, in: query, required: true, schema: { type: string, format: date-time } }
+        - { name: end, in: query, required: true, schema: { type: string, format: date-time } }
+      responses:
+        "200": { description: "Liste des salles avec availability = free | occupied | maintenance | closed | holiday | vacation, et reason_code/reason" }
+        "401": { description: Jeton absent ou invalide }
+        "422": { description: Créneau invalide }
+  /reservations.php:
+    get:
+      summary: Lire une réservation (suivi)
+      parameters: [{ name: id, in: query, required: true, schema: { type: integer } }]
+      responses: { "200": { description: Réservation }, "404": { description: Introuvable } }
+    post:
+      summary: Créer une réservation, une série ou annuler une réservation
+      description: |
+        Annulation : envoyer `action: cancel`, `reservation_id`, `source` (R2 ou R6) et `Idempotency-Key`. Le jeton ne peut annuler que ses propres réservations issues de la même intégration. Une réservation déjà annulée renvoie un rejeu sûr.
+        Création : `Idempotency-Key` obligatoire ; un rejeu renvoie la même réservation (`idempotent_replay: true`).
+        Avec `weeks` > 1 (workflow W3), les occurrences libres sont réservées et celles en conflit sont listées (HTTP 207).
+        Une demande plus prioritaire qu'une réservation existante passe en `arbitration` (le demandeur déplacé est notifié).
+      parameters: [{ name: Idempotency-Key, in: header, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                action: { type: string, enum: [cancel] }
+                reservation_id: { type: integer }
+                reason: { type: string }
+                room_id: { type: integer }
+                start_at: { type: string, format: date-time }
+                end_at: { type: string, format: date-time }
+                usage_type: { type: string, enum: [regular_course, exam, event, soutenance, meeting, free_use] }
+                headcount: { type: integer }
+                purpose: { type: string }
+                required_equipment: { type: array, items: { type: string } }
+                source: { type: string, enum: [R2, R6] }
+                weeks: { type: integer, minimum: 1, maximum: 26 }
+      responses:
+        "201": { description: Créée }
+        "207": { description: Série partiellement réservée }
+        "403": { description: Profil non autorisé }
+        "409": { description: Conflit, maintenance ou équipement manquant (avec suggestions de salles et de créneaux) }
+        "422": { description: Champs invalides ou capacité maximale dépassée }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }

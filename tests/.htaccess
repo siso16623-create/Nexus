@@ -1,0 +1,4 @@
+# Les tests ne doivent pas être exposés en production.
+<IfModule mod_authz_core.c>
+  Require local
+</IfModule>

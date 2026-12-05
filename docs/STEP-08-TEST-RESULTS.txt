@@ -1,0 +1,9 @@
+Environment test results (2026-12-04)
+------------------------------------
+PHP syntax: 41 PHP files checked; 41 passed.
+Static R13 tests: 8 passed, 0 failed.
+Integration suite tests/run.php: BLOCKED - PDOException: could not find driver.
+Database connection to user's XAMPP/MySQL: NOT PERFORMED.
+Database migrations: NOT RUN.
+SMTP delivery: NOT TESTED.
+Browser/manual UX tests: NOT PERFORMED on user's machine.

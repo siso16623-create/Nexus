@@ -1,0 +1,8 @@
+/* UBMA unified circular back button — shared by all pages */
+.ubma-back-button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex:0 0 44px!important;padding:0!important;margin:0!important;border:1px solid #dce6f2!important;border-radius:50%!important;background:#fff!important;color:#173b63!important;box-shadow:0 5px 16px rgba(16,42,67,.10)!important;text-decoration:none!important;font-size:0!important;line-height:1!important;direction:ltr!important;vertical-align:middle!important;cursor:pointer!important;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease!important}
+.ubma-back-button span{display:block!important;font-family:Arial,sans-serif!important;font-size:23px!important;font-weight:600!important;line-height:1!important;color:inherit!important;transform:translateY(-1px)}
+.ubma-back-button:hover{transform:translateX(-2px)!important;background:#eff6ff!important;color:#2563eb!important;box-shadow:0 8px 20px rgba(37,99,235,.16)!important}
+.ubma-back-button:focus-visible{outline:3px solid rgba(37,99,235,.28)!important;outline-offset:3px!important}
+.ubma-back-button:active{transform:scale(.96)!important}
+.page-back-row{display:flex;align-items:center;min-height:44px;gap:12px}
+@media(max-width:650px){.ubma-back-button{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;flex-basis:42px!important}}

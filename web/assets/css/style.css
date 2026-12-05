@@ -1,0 +1,14 @@
+:root{--navy:#102746;--blue:#2457d6;--cyan:#21b6c7;--ink:#17263c;--muted:#718096;--bg:#f4f7fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}
+.navbar{background:rgba(13,34,62,.97);padding:15px 0}.navbar-brand{font-weight:800;letter-spacing:.2px}
+.hero{background:radial-gradient(circle at 80% 20%,#3978d9 0,transparent 33%),linear-gradient(120deg,#0c203b,#173e70 65%,#146a85);color:#fff;padding:88px 0 82px}
+.hero h1{font-size:clamp(2.4rem,5vw,4.4rem);font-weight:850;line-height:1.08;max-width:800px}.hero p{color:#d7e5f7;font-size:1.12rem;max-width:650px;line-height:1.7}
+.eyebrow{color:#8be5ed;text-transform:uppercase;font-size:.78rem;font-weight:800;letter-spacing:2px}
+.btn-primary{background:var(--blue);border-color:var(--blue)}.btn-light{font-weight:700}
+.section{padding:58px 0}.feature,.panel,.stat-card{background:#fff;border:1px solid #e8edf5;border-radius:18px;box-shadow:0 10px 30px #132d5010}
+.feature{padding:25px;height:100%}.feature .symbol{width:46px;height:46px;border-radius:13px;background:#eaf1ff;color:var(--blue);display:grid;place-items:center;font-size:1.3rem;font-weight:800}
+.panel{padding:24px}.stat-card{padding:22px}.stat-value{font-size:2rem;font-weight:850;color:var(--navy)}.muted{color:var(--muted)}
+.map{height:440px;border-radius:16px;z-index:1}.table thead th{color:#66758b;font-size:.82rem;text-transform:uppercase}
+.login-wrap{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;background:#fff}.login-side{background:linear-gradient(145deg,#0c203b,#1d5590);color:white;padding:9vw 7vw;display:flex;flex-direction:column;justify-content:center}.login-form{display:flex;align-items:center;justify-content:center;padding:35px}.login-box{width:min(420px,100%)}.form-control,.form-select{padding:12px;border-radius:10px}
+.footer{background:#0c203b;color:#c6d5e8;padding:28px 0}.pill{background:#eaf1ff;color:#2457d6;padding:6px 11px;border-radius:50px;font-size:.8rem;font-weight:700}
+@media(max-width:767px){.login-wrap{grid-template-columns:1fr}.login-side{padding:45px 25px}.hero{padding:60px 0}}

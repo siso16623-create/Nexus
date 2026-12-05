@@ -1,0 +1,2 @@
+RemoveHandler .php .phtml
+php_flag engine off
